@@ -313,10 +313,3 @@ Tests use an in-memory H2 database (configured in `src/test/resources/applicatio
 ```bash
 mvn test
 ```
-
-## Security Notes
-
-- Do not commit real database credentials or JWT secrets. Use environment variables or an untracked configuration file for production.
-- Set a strong `JWT_SECRET` (32+ random characters) in every non-local environment.
-- Change the default `admin` password after the first login.
-- `/api/auth/logout` is stateless; tokens remain valid until they expire, so the client should discard them on logout.
